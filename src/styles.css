@@ -30,6 +30,17 @@
  */
 
 @theme inline {
+  --font-sans: "Public Sans", "Noto Sans Telugu", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
+  --color-teal: var(--teal);
+  --color-teal-foreground: var(--teal-foreground);
+  --color-teal-soft: var(--teal-soft);
+  --color-primary-soft: var(--primary-soft);
+  --color-crowd-low: var(--crowd-low);
+  --color-crowd-medium: var(--crowd-medium);
+  --color-crowd-high: var(--crowd-high);
+  --color-notice: var(--notice);
+  --color-notice-foreground: var(--notice-foreground);
+  --shadow-card: var(--shadow-card);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -73,26 +84,37 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
+  --radius: 0.75rem;
+  --background: oklch(0.982 0.006 230);
+  --foreground: oklch(0.22 0.045 255);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
+  --card-foreground: oklch(0.22 0.045 255);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --popover-foreground: oklch(0.22 0.045 255);
+  --primary: oklch(0.4 0.14 257);
+  --primary-foreground: oklch(0.99 0.003 240);
+  --primary-soft: oklch(0.94 0.03 255);
+  --teal: oklch(0.5 0.09 195);
+  --teal-foreground: oklch(0.99 0.003 200);
+  --teal-soft: oklch(0.95 0.03 195);
+  --secondary: oklch(0.95 0.018 235);
+  --secondary-foreground: oklch(0.3 0.09 257);
+  --muted: oklch(0.96 0.01 235);
+  --muted-foreground: oklch(0.45 0.035 255);
+  --accent: oklch(0.95 0.03 195);
+  --accent-foreground: oklch(0.3 0.07 200);
+  --destructive: oklch(0.52 0.2 27);
+  --destructive-foreground: oklch(0.99 0.003 240);
+  --border: oklch(0.9 0.015 240);
+  --input: oklch(0.82 0.02 240);
+  --ring: oklch(0.5 0.14 257);
+  --crowd-low: oklch(0.47 0.12 150);
+  --crowd-medium: oklch(0.5 0.11 70);
+  --crowd-high: oklch(0.5 0.19 27);
+  --notice: oklch(0.96 0.045 90);
+  --notice-foreground: oklch(0.36 0.08 70);
+  --gradient-hero: linear-gradient(135deg, oklch(0.36 0.14 260), oklch(0.46 0.1 205));
+  --shadow-card: 0 1px 2px oklch(0.22 0.045 255 / 6%), 0 8px 24px -12px oklch(0.4 0.14 257 / 18%);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -152,5 +174,55 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
   }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+@utility bg-hero {
+  background-image: var(--gradient-hero);
+}
+
+/* Map pins and route lines (drawn by Leaflet outside React) */
+.map-pin {
+  display: block;
+  width: 22px;
+  height: 22px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  background: var(--pin, var(--primary));
+  border: 2px solid var(--card);
+  box-shadow: 0 2px 6px oklch(0.22 0.045 255 / 35%);
+}
+.map-pin--selected {
+  width: 30px;
+  height: 30px;
+  outline: 3px solid color-mix(in oklab, var(--pin, var(--primary)) 35%, transparent);
+}
+.map-pin--food { --pin: oklch(0.55 0.15 50); }
+.map-pin--accommodation { --pin: oklch(0.45 0.14 300); }
+.map-pin--hospital { --pin: var(--crowd-high); }
+.map-pin--helpdesk { --pin: var(--primary); }
+.map-pin--hotel { --pin: oklch(0.5 0.13 340); }
+.map-pin--temple { --pin: oklch(0.55 0.13 80); }
+.map-pin--transport { --pin: var(--teal); }
+.map-pin--low { --pin: var(--crowd-low); }
+.map-pin--medium { --pin: var(--crowd-medium); }
+.map-pin--high { --pin: var(--crowd-high); }
+.map-pin--member { --pin: var(--teal); }
+.map-pin--me { --pin: var(--primary); }
+.map-route {
+  stroke: var(--primary);
+  stroke-width: 5;
+  stroke-dasharray: 2 9;
+  stroke-linecap: round;
+  fill: none;
+}
+.leaflet-container {
+  font-family: var(--font-sans);
 }

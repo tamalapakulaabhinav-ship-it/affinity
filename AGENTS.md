@@ -45,3 +45,16 @@ Common findings:
   handler.
 - Component defined inside a component: move it to module level.
 - File over 600 lines: move a component, hook or helper into its own file.
+
+## Architecture
+
+- Data access goes through `src/lib/api/*` only: each function calls the separately
+  hosted Flask backend when `VITE_API_BASE_URL` is set and otherwise returns demo data
+  from `src/lib/demo/*`. Why: the backend is swapped in without touching pages.
+- Every backend response is parsed with a zod schema from `src/lib/api/schemas.ts`;
+  update `docs/flask-api.md` with any contract change. Why: one typed contract.
+- No API keys or secrets in browser code; AI calls run in `src/lib/assistant.server.ts`.
+- Leaflet is imported only in `src/components/map/leaflet-map.tsx`, loaded through
+  `MapView`. Why: Leaflet needs the browser and breaks server rendering.
+- Crowd recommendation rules live in `src/lib/crowd-logic.ts` with tests in
+  `src/test/crowd-logic.test.ts`.
