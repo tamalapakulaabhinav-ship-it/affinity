@@ -6,7 +6,7 @@ import { z } from "zod";
 import { DemoNotice } from "@/components/demo-notice";
 import { MapView } from "@/components/map/map-view";
 import { PageHeader } from "@/components/page-header";
-import { RouteError, RouteNotFound } from "@/components/route-states";
+import { RouteError, RouteNotFound, RoutePending } from "@/components/route-states";
 import { getServices } from "@/lib/api/services";
 import { serviceCategorySchema, type ServiceCategory } from "@/lib/api/schemas";
 import { CATEGORY_LABELS, MAP_CENTER } from "@/lib/demo/places";
@@ -25,6 +25,7 @@ export const Route = createFileRoute("/services")({
     ],
   }),
   errorComponent: RouteError,
+  pendingComponent: RoutePending,
   notFoundComponent: RouteNotFound,
   component: ServicesPage,
 });

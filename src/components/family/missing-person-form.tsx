@@ -1,4 +1,4 @@
-import { PhoneCall } from "lucide-react";
+import { Loader2, PhoneCall } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 
@@ -102,7 +102,8 @@ export function MissingPersonForm() {
           </p>
         ) : null}
         <Button type="submit" size="lg" variant="destructive" disabled={busy} className="sm:col-span-2">
-          Save report
+          {busy ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : null}
+          {busy ? "Saving…" : "Save report"}
         </Button>
       </form>
 

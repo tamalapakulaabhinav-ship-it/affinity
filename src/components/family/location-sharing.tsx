@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
+import { ApiError, describeApiError } from "@/lib/api/client";
 import type { LatLng } from "@/lib/api/schemas";
 import { useFamily } from "@/lib/family-store";
 
@@ -42,8 +43,12 @@ export function LocationSharing({ sharing }: { sharing: boolean }) {
       const location = await readPosition();
       await setSharing(true, location);
       toast.success("Your location is now shared with your family group");
-    } catch {
-      toast.error("Location permission was not given, so nothing is shared.");
+    } catch (error) {
+      toast.error(
+        error instanceof ApiError
+          ? describeApiError(error, "Your location could not be shared. Please try again.")
+          : "Location permission was not given, so nothing is shared.",
+      );
     } finally {
       setBusy(false);
     }
@@ -54,8 +59,8 @@ export function LocationSharing({ sharing }: { sharing: boolean }) {
     try {
       await setSharing(false, null);
       toast.success("Location sharing stopped");
-    } catch {
-      toast.error("Could not stop sharing. Please try again.");
+    } catch (error) {
+      toast.error(describeApiError(error, "Could not stop sharing. Please try again."));
     } finally {
       setBusy(false);
     }
@@ -89,7 +94,7 @@ export function LocationSharing({ sharing }: { sharing: boolean }) {
         </div>
       </div>
       <p className="mt-3 text-sm font-medium" aria-live="polite">
-        {sharing ? "Sharing is on." : "Sharing is off. Your family cannot see where you are."}
+        {busy ? "Updating…" : sharing ? "Sharing is on." : "Sharing is off. Your family cannot see where you are."}
       </p>
 
       <AlertDialog open={consentOpen} onOpenChange={setConsentOpen}>

@@ -53,6 +53,8 @@ Common findings:
   from `src/lib/demo/*`. Why: the backend is swapped in without touching pages.
 - Every backend response is parsed with a zod schema from `src/lib/api/schemas.ts`;
   update `docs/flask-api.md` with any contract change. Why: one typed contract.
+- Backend failures are thrown as `ApiError` by `apiFetch` and shown through
+  `describeApiError` (`src/lib/api/client.ts`). Why: one place for user-facing error text.
 - No API keys or secrets in browser code; AI calls run in `src/lib/assistant.server.ts`.
 - Leaflet is imported only in `src/components/map/leaflet-map.tsx`, loaded through
   `MapView`. Why: Leaflet needs the browser and breaks server rendering.

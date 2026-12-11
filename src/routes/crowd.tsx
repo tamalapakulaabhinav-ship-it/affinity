@@ -8,7 +8,7 @@ import { CrowdBadge } from "@/components/crowd-badge";
 import { DemoNotice } from "@/components/demo-notice";
 import { MapView } from "@/components/map/map-view";
 import { PageHeader } from "@/components/page-header";
-import { RouteError, RouteNotFound } from "@/components/route-states";
+import { RouteError, RouteNotFound, RoutePending } from "@/components/route-states";
 import {
   Select,
   SelectContent,
@@ -42,6 +42,7 @@ export const Route = createFileRoute("/crowd")({
     ],
   }),
   errorComponent: RouteError,
+  pendingComponent: RoutePending,
   notFoundComponent: RouteNotFound,
   component: CrowdPage,
 });
@@ -211,8 +212,10 @@ function CrowdPage() {
                 ) : null}
               </div>
             ) : (
-              <p className="mt-2 text-sm text-muted-foreground">
-                {route.isError
+              <p className="mt-2 text-sm text-muted-foreground" aria-live="polite">
+                {route.isLoading
+                  ? "Loading the walking route…"
+                  : route.isError
                   ? "The route could not be loaded. Ask a volunteer for directions."
                   : "A route appears here when an alternative ghat is recommended."}
               </p>

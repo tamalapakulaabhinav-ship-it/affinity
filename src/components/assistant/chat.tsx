@@ -7,6 +7,7 @@ import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { describeApiError } from "@/lib/api/client";
 import { sendAssistantMessage } from "@/lib/api/assistant";
 import type { ChatMessage, Language } from "@/lib/api/schemas";
 import { askAssistant } from "@/lib/assistant.functions";
@@ -30,8 +31,10 @@ export function AssistantChat() {
     mutationFn: (history: ChatMessage[]) =>
       sendAssistantMessage({ language, messages: history }, askBuiltIn),
     onSuccess: (reply) => append("assistant", reply),
-    onError: () =>
-      toast.error("The assistant could not answer. Please try again, or ask at a help desk."),
+    onError: (error) =>
+      toast.error(
+        describeApiError(error, "The assistant could not answer. Please try again, or ask at a help desk."),
+      ),
   });
 
   const voice = useVoiceInput(language, (text) =>

@@ -1,9 +1,11 @@
+import { Loader2 } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { describeApiError } from "@/lib/api/client";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useFamily } from "@/lib/family-store";
 
@@ -20,8 +22,8 @@ export function GroupSetup() {
     try {
       await action();
       toast.success(success);
-    } catch {
-      toast.error("That did not work. Please try again.");
+    } catch (error) {
+      toast.error(describeApiError(error, "That did not work. Please try again."));
     } finally {
       setBusy(false);
     }
@@ -70,7 +72,8 @@ export function GroupSetup() {
             <Input id="creator-name" value={creatorName} onChange={(e) => setCreatorName(e.target.value)} maxLength={40} autoComplete="name" className="h-11" />
           </div>
           <Button type="submit" size="lg" disabled={busy}>
-            Create group
+            {busy ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : null}
+            {busy ? "Creating…" : "Create group"}
           </Button>
         </form>
       </TabsContent>
@@ -88,7 +91,8 @@ export function GroupSetup() {
             <Input id="joiner-name" value={joinerName} onChange={(e) => setJoinerName(e.target.value)} maxLength={40} autoComplete="name" className="h-11" />
           </div>
           <Button type="submit" size="lg" disabled={busy}>
-            Join group
+            {busy ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : null}
+            {busy ? "Joining…" : "Join group"}
           </Button>
         </form>
       </TabsContent>
