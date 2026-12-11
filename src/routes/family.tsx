@@ -12,9 +12,9 @@ import { useFamily } from "@/lib/family-store";
 export const Route = createFileRoute("/family")({
   head: () => ({
     meta: [
-      { title: "Family connectivity — Pushkaralu 360" },
+      { title: "Family connectivity — Affinity" },
       { name: "description", content: "Create a family group, invite relatives with a code or QR, share location with consent and report a missing person." },
-      { property: "og:title", content: "Family connectivity — Pushkaralu 360" },
+      { property: "og:title", content: "Family connectivity — Affinity" },
       { property: "og:description", content: "Keep your family together at Godavari Pushkaralu with groups, invitations and consent-based location sharing." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

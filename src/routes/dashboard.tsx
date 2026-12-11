@@ -16,9 +16,9 @@ export const Route = createFileRoute("/dashboard")({
   loader: () => getCrowdSnapshot(),
   head: () => ({
     meta: [
-      { title: "Dashboard — Pushkaralu 360" },
+      { title: "Dashboard — Affinity" },
       { name: "description", content: "Your family group, ghat crowd levels and nearby services at a glance." },
-      { property: "og:title", content: "Dashboard — Pushkaralu 360" },
+      { property: "og:title", content: "Dashboard — Affinity" },
       { property: "og:description", content: "Your family group, ghat crowd levels and nearby services at a glance." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

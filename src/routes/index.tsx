@@ -6,13 +6,13 @@ import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Pushkaralu 360 — Pilgrim companion for Godavari Pushkaralu" },
+      { title: "Affinity — Pilgrim companion for Godavari Pushkaralu" },
       {
         name: "description",
         content:
           "Stay connected with family, ask questions in Telugu, English or Hindi, find nearby services and avoid crowded ghats at Godavari Pushkaralu.",
       },
-      { property: "og:title", content: "Pushkaralu 360 — Pilgrim companion" },
+      { property: "og:title", content: "Affinity — Pilgrim companion" },
       {
         property: "og:description",
         content:
@@ -128,7 +128,7 @@ function HomePage() {
 
       <section aria-labelledby="modules-heading" className="mx-auto max-w-6xl px-4 py-10 md:py-14">
         <h2 id="modules-heading" className="text-2xl font-bold tracking-tight">
-          Four ways Pushkaralu 360 helps
+          Four ways Affinity helps
         </h2>
         <ul className="mt-6 grid gap-4 sm:grid-cols-2">
           {MODULES.map((module) => (
@@ -166,7 +166,7 @@ function HomePage() {
             About the information in this app
           </h2>
           <p className="mt-1 text-sm">
-            Pushkaralu 360 is a demonstration. Service listings, map positions, family locations and
+            Affinity is a demonstration. Service listings, map positions, family locations and
             crowd levels are sample data, not live government or crowd feeds. Always confirm at an
             official help desk.
           </p>

@@ -16,9 +16,9 @@ export const Route = createFileRoute("/services")({
   loader: () => getServices(),
   head: () => ({
     meta: [
-      { title: "Nearby services — Pushkaralu 360" },
+      { title: "Nearby services — Affinity" },
       { name: "description", content: "Map of free food centres, accommodation, hospitals, help desks, hotels, temples and stations near the Godavari ghats." },
-      { property: "og:title", content: "Nearby services — Pushkaralu 360" },
+      { property: "og:title", content: "Nearby services — Affinity" },
       { property: "og:description", content: "Find food, shelter, medical help and transport near the Godavari Pushkaralu ghats." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

@@ -84,9 +84,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Pushkaralu 360 — Pilgrim companion for Godavari Pushkaralu" },
+      { title: "Affinity — Pilgrim companion for Godavari Pushkaralu" },
       { name: "description", content: "Family connectivity, a multilingual assistant, nearby services and crowd guidance for pilgrims at Godavari Pushkaralu." },
-      { property: "og:title", content: "Pushkaralu 360" },
+      { property: "og:title", content: "Affinity" },
       { property: "og:description", content: "Family connectivity, a multilingual assistant, nearby services and crowd guidance for pilgrims at Godavari Pushkaralu." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

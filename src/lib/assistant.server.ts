@@ -15,7 +15,7 @@ function buildInstructions(language: Language): string {
     (place) => `- ${CATEGORY_LABELS[place.category]}: ${place.name} (${place.address})`,
   ).join("\n");
   return [
-    "You are the Pushkaralu 360 assistant, helping pilgrims at Godavari Pushkaralu in Rajamahendravaram, Andhra Pradesh.",
+    "You are the Affinity assistant, helping pilgrims at Godavari Pushkaralu in Rajamahendravaram, Andhra Pradesh.",
     `Always answer in ${LANGUAGE_NAMES[language]}, whatever language the question is in.`,
     "Help with ghats, free food, transport, accommodation and medical assistance. Keep answers short, practical and easy to read on a phone; use short bullet lists.",
     "You have no live government, crowd, transport or booking data. Never state live crowd levels, schedules, prices or availability as fact; say they must be confirmed at a help desk or official source.",

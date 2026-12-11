@@ -47,7 +47,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <BrandMark className="size-9 shrink-0" />
             <span className="min-w-0 leading-tight">
               <span className="block truncate text-base font-bold tracking-tight text-foreground">
-                Pushkaralu 360
+                Affinity
               </span>
               <span className="block truncate text-[11px] font-medium text-muted-foreground">
                 Godavari Pushkaralu pilgrim companion
@@ -76,7 +76,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       <footer className="hidden border-t border-border bg-card md:block">
         <div className="mx-auto max-w-6xl px-4 py-5 text-sm text-muted-foreground">
-          Pushkaralu 360 is a demonstration. All listings, positions and crowd readings are sample
+          Affinity is a demonstration. All listings, positions and crowd readings are sample
           data. In an emergency call 112.
         </div>
       </footer>

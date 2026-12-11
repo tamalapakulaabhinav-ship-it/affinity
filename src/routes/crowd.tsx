@@ -33,9 +33,9 @@ export const Route = createFileRoute("/crowd")({
   loader: () => getCrowdSnapshot(),
   head: () => ({
     meta: [
-      { title: "Crowd assistance — Pushkaralu 360" },
+      { title: "Crowd assistance — Affinity" },
       { name: "description", content: "See low, medium and high crowd levels at the Godavari ghats, when they were updated, and walking routes to calmer ghats." },
-      { property: "og:title", content: "Crowd assistance — Pushkaralu 360" },
+      { property: "og:title", content: "Crowd assistance — Affinity" },
       { property: "og:description", content: "Crowd levels, calmer alternative ghats and walking routes for Godavari Pushkaralu." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
